@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "target": "esnext",
+    "moduleResolution": "node16",
+    "resolveJsonModule": true,
+    "outDir": "dist",
+    "rootDir": "./src",
+    "declarationDir": "dist/types",
+
+    // Remove or add needed packages here (don't leave empty unless intentional)
+    // For example: "types": ["node", "express"]
+    // or remove this line to auto-include all @types packages
+    // "types": [],
+
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+
+    "typeRoots": ["types", "./node_modules/@types"]
+  },
+  "include": ["src/**/*.ts", "types/**/*.d.ts"]
+}

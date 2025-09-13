@@ -1,0 +1,35 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: startx
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: node-lambda
+
+provider:
+  name: aws
+  region: ap-south-1
+  runtime: nodejs20.x
+  stage: ${opt:stage, 'production'}
+  memorySize: 512
+  timeout: 15
+  architecture: arm64 
+  environment:
+    NODE_ENV: ${env.NODE_ENV}
+
+functions:
+  server:
+    handler: dist/handler.server
+    events:
+      - httpApi:
+          path: /api/{proxy+}
+          method: ANY
+
+package: 
+  excludeDevDependencies: true
+  
+plugins:
+  - serverless-dotenv-plugin
+
+custom:
+  build:
+    esbuild: true
+  dotenv:
+    path: .env

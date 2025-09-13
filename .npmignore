@@ -1,0 +1,28 @@
+# Ignore source code
+src/
+
+# Ignore development folders
+test/
+tests/
+__tests__/
+coverage/
+
+# Ignore config
+.vscode/
+*.log
+*.ts
+*.map
+*.spec.ts
+
+# Ignore environment and sensitive files
+.env
+.env.*
+
+# Ignore build tools output
+dist/     # 👈 If you are NOT publishing compiled output
+node_modules/
+
+# Ignore Git files
+.git
+.gitignore
+.serverless
